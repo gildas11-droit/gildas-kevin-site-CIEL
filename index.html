@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filière CIEL - Cybersécurité, Informatique et réseaux, Électronique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyber-blue: #00f0ff;
+            --cyber-purple: #b537f2;
+            --cyber-pink: #ff006e;
+            --dark-bg: #0a0e27;
+            --darker-bg: #050816;
+            --light-text: #e0e7ff;
+            --accent-green: #00ff88;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--darker-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animations de fond cyber */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(transparent, var(--cyber-blue), transparent);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 1000;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--cyber-blue);
+            box-shadow: 0 10px 50px rgba(0, 240, 255, 0.3);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(181, 55, 242, 0.1), transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-purple), var(--cyber-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            position: relative;
+            z-index: 1;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--light-text);
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--cyber-blue);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--cyber-blue), transparent);
+            transition: left 0.5s;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            color: var(--cyber-blue);
+            border-color: var(--cyber-blue);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 80px;
+            padding: 40px;
+            background: rgba(26, 31, 58, 0.6);
+            border-left: 5px solid var(--cyber-blue);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateX(10px);
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.7),
+                -10px 0 30px rgba(0, 240, 255, 0.3);
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--cyber-blue);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyber-blue), transparent);
+        }
+
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--cyber-purple);
+            margin: 30px 0 15px;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(181, 55, 242, 0.1), rgba(0, 240, 255, 0.1));
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--cyber-purple);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--cyber-blue);
+            box-shadow: 
+                0 20px 50px rgba(0, 240, 255, 0.4),
+                inset 0 0 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .card h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            color: var(--light-text);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        li {
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: rgba(0, 240, 255, 0.05);
+            border-left: 4px solid var(--accent-green);
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        li:hover {
+            background: rgba(0, 240, 255, 0.1);
+            transform: translateX(10px);
+            border-left-width: 8px;
+        }
+
+        li::before {
+            content: '▸';
+            color: var(--cyber-blue);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Highlight boxes */
+        .highlight {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(181, 55, 242, 0.2));
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--cyber-pink);
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .highlight h3 {
+            color: var(--cyber-pink);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 240, 255, 0.1));
+            border-radius: 15px;
+            border: 2px solid var(--accent-green);
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.4);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-green);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 3px solid var(--cyber-blue);
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: var(--light-text);
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.3rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Code blocks */
+        code {
+            background: rgba(0, 240, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--cyber-blue);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 8px 15px;
+            background: linear-gradient(135deg, var(--cyber-purple), var(--cyber-pink));
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(181, 55, 242, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="grid-bg"></div>
+
+    <header>
+        <h1>CIEL</h1>
+        <div class="subtitle">Cybersécurité, Informatique et réseaux, Électronique</div>
+        <p class="tagline">La formation de référence pour les techniciens du numérique et de l'industrie 4.0</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#presentation">Présentation</a></li>
+            <li><a href="#programme">Programme</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#debouches">Débouchés</a></li>
+            <li><a href="#poursuite">Poursuites d'études</a></li>
+            <li><a href="#admission">Admission</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="presentation">
+            <h2>🔐 Présentation de la filière CIEL</h2>
+            <p>
+                La filière <strong>CIEL</strong> (Cybersécurité, Informatique et réseaux, Électronique) remplace depuis la rentrée 2023 l'ancienne filière Systèmes Numériques (SN). Cette rénovation répond aux besoins croissants de l'industrie 4.0 et 5.0, de la cybersécurité, de l'Internet des objets (IoT) et des villes intelligentes (smart cities).
+            </p>
+
+            <div class="highlight">
+                <h3>🎯 Objectifs de la formation</h3>
+                <p>
+                    Former des techniciennes et techniciens capables d'intervenir dans les processus de réalisation et de maintenance de produits électroniques, dans la mise en œuvre de réseaux informatiques, et dans la valorisation de la donnée en intégrant les enjeux de cybersécurité.
+                </p>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Piliers de formation</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">22</span>
+                    <span class="stat-label">Semaines de stage</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">30h</span>
+                    <span class="stat-label">Par semaine</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">14h</span>
+                    <span class="stat-label">Pratique / semaine</span>
+                </div>
+            </div>
+
+            <h3>📚 Les trois piliers de la formation</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>🔌 Électronique</h4>
+                    <p>Réalisation et maintenance de produits électroniques, systèmes embarqués, objets connectés, électronique industrielle</p>
+                </div>
+                <div class="card">
+                    <h4>🌐 Réseaux</h4>
+                    <p>Mise en œuvre de réseaux informatiques, télécommunications, systèmes de communication, réseaux intelligents</p>
+                </div>
+                <div class="card">
+                    <h4>💾 Données</h4>
+                    <p>Valorisation de la donnée, cybersécurité, exploitation et protection des systèmes d'information</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="programme">
+            <h2>📖 Programme de formation</h2>
+            
+            <h3>🎓 Bac Pro CIEL (Niveau 4 - Bac)</h3>
+            <p>
+                Le Baccalauréat professionnel CIEL se prépare en 3 ans après la classe de 3ème. Les élèves entrent en classe de 2de professionnelle <strong>Métiers des Transitions Numérique et Énergétique (TNE)</strong>.
+            </p>
+
+            <div class="highlight">
+                <h3>⚙️ Blocs de compétences professionnelles</h3>
+                <ul>
+                    <li><strong>BC01</strong> - Réalisation et maintenance de produits électroniques</li>
+                    <li><strong>BC02</strong> - Mise en œuvre de réseaux informatiques</li>
+                    <li><strong>BC03</strong> - Valorisation de la donnée et cybersécurité</li>
+                </ul>
+            </div>
+
+            <h3>📚 Enseignements</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>Enseignements professionnels</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>Cybersécurité</li>
+                        <li>Réseaux informatiques</li>
+                        <li>Électronique</li>
+                        <li>Programmation</li>
+                        <li>Systèmes embarqués</li>
+                        <li>Cloud computing</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Enseignements généraux</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>Mathématiques</li>
+                        <li>Physique-chimie</li>
+                        <li>Français</li>
+                        <li>Histoire-géographie</li>
+                        <li>Langues vivantes</li>
+                        <li>Arts appliqués</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🏢 Périodes de Formation en Milieu Professionnel (PFMP)</h3>
+            <p>
+                <strong>22 semaines de stage</strong> réparties sur les 3 ans de formation dans des entreprises variées : domotique, télémédecine, cybersécurité, réparation de produits électroniques, services informatiques de PME, administrations et collectivités territoriales.
+            </p>
+
+            <h3>🎓 BTS CIEL (Niveau 5 - Bac+2)</h3>
+            <p>
+                Le BTS Cybersécurité, Informatique et réseaux, Électronique se décline en deux options au cours de la première année :
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <h4>Option A : Informatique et Réseaux (IR)</h4>
+                    <p>Tournée vers les réseaux et leur sécurité, les systèmes embarqués, le cloud computing et la programmation des systèmes. Formation aux métiers de :</p>
+                    <ul style="list-style: none; padding: 0; margin-top: 10px;">
+                        <li>Administrateur réseaux</li>
+                        <li>Technicien en cybersécurité</li>
+                        <li>Développeur informatique embarqué</li>
+                        <li>Intégrateur de solutions de sécurité</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Option B : Électronique et Réseaux (ER)</h4>
+                    <p>Orientée vers le développement d'objets interconnectés dans l'industrie (automobile, transport ferroviaire), l'habitat (optimisation énergétique) et le tertiaire. Formation aux métiers de :</p>
+                    <ul style="list-style: none; padding: 0; margin-top: 10px;">
+                        <li>Technicien en électronique</li>
+                        <li>Développeur de solutions IoT</li>
+                        <li>Technicien en domotique</li>
+                        <li>Intégrateur de systèmes embarqués</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>📜 Mentions Complémentaires (Niveau 4)</h3>
+                <p>Deux nouvelles mentions complémentaires viennent compléter l'offre de formation :</p>
+                <ul>
+                    <li><strong>MC Cybersécurité</strong> - Spécialisation en protection des systèmes informatiques</li>
+                    <li><strong>MC Production et Réparation de produits Électroniques</strong> - Focus sur l'économie circulaire et la réparation</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="competences">
+            <h2>💡 Compétences développées</h2>
+
+            <h3>🔧 Compétences techniques</h3>
+            <ul>
+                <li>Installer, configurer et programmer des systèmes et applications informatiques</li>
+                <li>Dépanner et maintenir des réseaux informatiques professionnels</li>
+                <li>Réaliser et maintenir des produits électroniques communicants</li>
+                <li>Analyser et sécuriser des structures matérielles et logicielles</li>
+                <li>Coder et développer des applications et scripts</li>
+                <li>Administrer un réseau et assurer le support utilisateur (hot line)</li>
+                <li>Exploiter et protéger les données (cybersécurité)</li>
+                <li>Installer et configurer des systèmes d'exploitation</li>
+                <li>Mettre en place des solutions de sécurité informatique</li>
+            </ul>
+
+            <h3>🤝 Compétences transversales</h3>
+            <ul>
+                <li>Travailler en équipe dans une démarche de projet</li>
+                <li>Communiquer efficacement en situation professionnelle</li>
+                <li>Analyser un cahier des charges et définir des spécifications</li>
+                <li>Réaliser des maquettes et prototypes</li>
+                <li>Valider la conformité d'un système ou réseau</li>
+                <li>Argumenter et présenter ses solutions techniques</li>
+                <li>S'adapter aux évolutions technologiques constantes</li>
+            </ul>
+
+            <div class="highlight">
+                <h3>🌟 Compétences en cybersécurité</h3>
+                <p>Un accent particulier est mis sur la cybersécurité, compétence transversale essentielle dans tous les métiers du numérique :</p>
+                <ul>
+                    <li>Protection des systèmes informatiques contre les cyberattaques</li>
+                    <li>Mise en place de politiques de sécurité</li>
+                    <li>Détection et réponse aux incidents de sécurité</li>
+                    <li>Sécurisation des réseaux et des données</li>
+                    <li>Veille technologique en cybersécurité</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="debouches">
+            <h2>🚀 Débouchés professionnels</h2>
+
+            <p>
+                Les titulaires d'un diplôme CIEL peuvent exercer dans des entreprises de toutes tailles (TPE, PME, grandes entreprises, start-up) dans de nombreux secteurs d'activité.
+            </p>
+
+            <h3>💼 Métiers accessibles</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>🔐 Cybersécurité</h4>
+                    <p><span class="badge">Bac+2/3</span></p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>Technicien en cybersécurité</li>
+                        <li>Opérateur en cybersécurité</li>
+                        <li>Intégrateur de solutions de sécurité</li>
+                        <li>Développeur de solutions de sécurité</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>🌐 Réseaux & Informatique</h4>
+                    <p><span class="badge">Bac/Bac+2</span></p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>Administrateur de réseaux</li>
+                        <li>Technicien télécoms et réseaux</li>
+                        <li>Installateur de réseaux informatiques</li>
+                        <li>Technicien d'exploitation</li>
+                        <li>Hot liner / Support technique</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>⚡ Électronique</h4>
+                    <p><span class="badge">Bac/Bac+2</span></p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>Technicien en électronique</li>
+                        <li>Domoticien / Domoticienne</li>
+                        <li>Technicien de maintenance électronique</li>
+                        <li>Développeur IoT (objets connectés)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>💻 Développement</h4>
+                    <p><span class="badge">Bac+2</span></p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>Développeur informatique embarqué</li>
+                        <li>Développeur informatique industriel</li>
+                        <li>Programmeur de systèmes</li>
+                        <li>Intégrateur de solutions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🏭 Secteurs d'activité</h3>
+            <ul>
+                <li><strong>Industrie 4.0 et 5.0</strong> - Usines intelligentes, robotique, automatisation</li>
+                <li><strong>Internet des Objets (IoT)</strong> - Objets connectés, capteurs intelligents</li>
+                <li><strong>Télécommunications</strong> - Réseaux de communication, infrastructures télécom</li>
+                <li><strong>Cybersécurité</strong> - Protection des systèmes, audit de sécurité</li>
+                <li><strong>Domotique</strong> - Habitat intelligent, gestion énergétique</li>
+                <li><strong>Santé et télémédecine</strong> - Dispositifs médicaux connectés</li>
+                <li><strong>Transports</strong> - Systèmes embarqués automobiles, ferroviaires, aéronautiques</li>
+                <li><strong>Agriculture connectée</strong> - Agriculture de précision, capteurs agricoles</li>
+                <li><strong>Smart Cities</strong> - Villes intelligentes, infrastructures urbaines connectées</li>
+                <li><strong>Commerce et distribution</strong> - Systèmes de paiement, gestion de stocks connectée</li>
+                <li><strong>Défense et aérospatial</strong> - Systèmes critiques, spatial</li>
+            </ul>
+
+            <div class="highlight">
+                <h3>📊 Perspectives d'emploi</h3>
+                <p>
+                    Le secteur du numérique est en forte croissance avec des besoins importants en techniciens qualifiés. Les métiers de la cybersécurité sont particulièrement recherchés avec une pénurie de compétences au niveau national et international.
+                </p>
+                <p>
+                    Les transitions numérique et énergétique créent de nombreuses opportunités d'emploi dans tous les secteurs d'activité.
+                </p>
+            </div>
+        </section>
+
+        <section id="poursuite">
+            <h2>🎓 Poursuites d'études</h2>
+
+            <p>
+                La filière CIEL offre de nombreuses possibilités de poursuite d'études pour se spécialiser ou accéder à des postes d'ingénieur.
+            </p>
+
+            <h3>📈 Après le Bac Pro CIEL</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>BTS CIEL</h4>
+                    <p>Formation par excellence après le Bac Pro CIEL</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>Option A : Informatique et Réseaux</li>
+                        <li>Option B : Électronique et Réseaux</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Autres BTS</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>BTS SIO (Services Informatiques aux Organisations)</li>
+                        <li>BTS ATI (Assistance Technique d'Ingénieur)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Mentions Complémentaires</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>MC Cybersécurité (Niveau 4)</li>
+                        <li>MC Production et Réparation de produits Électroniques</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>📚 Après le BTS CIEL</h3>
+            <ul>
+                <li><strong>Licences professionnelles</strong> - Cybersécurité, réseaux et télécommunications, électronique, systèmes embarqués</li>
+                <li><strong>BUT (ex-DUT)</strong> - Réseaux et Télécommunications, Informatique, GEII (Génie Électrique et Informatique Industrielle)</li>
+                <li><strong>Écoles d'ingénieurs</strong> - Via admissions parallèles ou classes préparatoires ATS</li>
+                <li><strong>Formations spécialisées</strong> - Certifications professionnelles en cybersécurité (CEH, CISSP, etc.)</li>
+            </ul>
+
+            <div class="highlight">
+                <h3>🎯 Parcours type</h3>
+                <p><strong>Parcours court :</strong> Bac Pro CIEL → Insertion professionnelle</p>
+                <p><strong>Parcours intermédiaire :</strong> Bac Pro CIEL → BTS CIEL → Insertion professionnelle ou Licence Pro</p>
+                <p><strong>Parcours long :</strong> Bac Pro CIEL → BTS CIEL → Licence Pro → Master ou École d'ingénieurs</p>
+            </div>
+        </section>
+
+        <section id="admission">
+            <h2>📝 Admission et organisation</h2>
+
+            <h3>🎯 Bac Pro CIEL - Conditions d'admission</h3>
+            <ul>
+                <li><strong>Après la 3ème</strong> - Accès via la seconde professionnelle <code>Métiers des Transitions Numérique et Énergétique (TNE)</code></li>
+                <li><strong>Via Affelnet</strong> - Procédure d'affectation gérée par l'établissement d'origine</li>
+                <li><strong>Résultats</strong> - Commissions et affectations début juillet</li>
+                <li><strong>Réorientation</strong> - Possible en cours de seconde professionnelle</li>
+            </ul>
+
+            <h3>📚 BTS CIEL - Conditions d'admission</h3>
+            <ul>
+                <li><strong>Bac STI2D</strong> - Sciences et Technologies de l'Industrie et du Développement Durable</li>
+                <li><strong>Bac Pro CIEL</strong> - Accès privilégié et adapté</li>
+                <li><strong>Bac Général</strong> - Avec enseignements de spécialité scientifiques</li>
+                <li><strong>Sélection</strong> - Sur dossier, parfois tests et/ou entretien via Parcoursup</li>
+            </ul>
+
+            <h3>⏰ Organisation hebdomadaire</h3>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">~30h</span>
+                    <span class="stat-label">Total hebdomadaire</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">14h+</span>
+                    <span class="stat-label">Pratique professionnelle</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3h</span>
+                    <span class="stat-label">Accompagnement personnalisé</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">22</span>
+                    <span class="stat-label">Semaines de stage (3 ans)</span>
+                </div>
+            </div>
+
+            <h3>🏫 Modalités de formation</h3>
+            <div class="cards">
+                <div class="card">
+                    <h4>Voie scolaire</h4>
+                    <p>Formation en lycée professionnel avec périodes de stage en entreprise (PFMP)</p>
+                </div>
+                <div class="card">
+                    <h4>Apprentissage</h4>
+                    <p>Formation en alternance entre le CFA et l'entreprise (contrat d'apprentissage)</p>
+                </div>
+                <div class="card">
+                    <h4>Formation continue</h4>
+                    <p>Pour les adultes en reconversion ou perfectionnement professionnel</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>💪 Profil recherché</h3>
+                <ul>
+                    <li>Intérêt pour les technologies numériques et l'électronique</li>
+                    <li>Curiosité pour la cybersécurité et les réseaux</li>
+                    <li>Appétence pour le travail en équipe et en mode projet</li>
+                    <li>Capacités d'analyse et de résolution de problèmes</li>
+                    <li>Goût pour les activités pratiques et la manipulation</li>
+                    <li>Rigueur et méthodologie dans le travail</li>
+                    <li>Capacité à communiquer (français et anglais)</li>
+                    <li>Veille sur les évolutions technologiques</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>🌟 Pourquoi choisir la filière CIEL ?</h2>
+
+            <div class="cards">
+                <div class="card">
+                    <h4>🚀 Secteur en plein essor</h4>
+                    <p>Le numérique recrute massivement avec des métiers d'avenir et une forte employabilité</p>
+                </div>
+                <div class="card">
+                    <h4>💰 Rémunération attractive</h4>
+                    <p>Salaires compétitifs dès l'entrée dans la vie active, évolution rapide possible</p>
+                </div>
+                <div class="card">
+                    <h4>🌍 Diversité des métiers</h4>
+                    <p>Large choix de spécialisations et de secteurs d'activité</p>
+                </div>
+                <div class="card">
+                    <h4>🎓 Formation complète</h4>
+                    <p>Enseignements théoriques et pratiques, nombreux projets concrets</p>
+                </div>
+                <div class="card">
+                    <h4>🔄 Évolution continue</h4>
+                    <p>Technologies en constante évolution, apprentissage permanent, métiers passionnants</p>
+                </div>
+                <div class="card">
+                    <h4>🌐 Dimension internationale</h4>
+                    <p>Compétences transposables à l'international, possibilités de mobilité</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>🎯 La filière CIEL, c'est :</h3>
+                <ul>
+                    <li>Une formation moderne adaptée aux besoins de l'industrie 4.0 et 5.0</li>
+                    <li>Des compétences recherchées en cybersécurité, un domaine stratégique</li>
+                    <li>Une approche concrète avec de nombreuses heures de pratique</li>
+                    <li>Des stages longs en entreprise pour une vraie expérience professionnelle</li>
+                    <li>De multiples débouchés dans tous les secteurs d'activité</li>
+                    <li>Des possibilités d'évolution et de spécialisation</li>
+                    <li>L'assurance d'avoir un métier passionnant et en constante évolution</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Filière CIEL - Cybersécurité, Informatique et réseaux, Électronique</p>
+        <p>Formation de l'Éducation Nationale - Diplômes de niveau 4 (Bac Pro) et niveau 5 (BTS)</p>
+        <p style="margin-top: 20px; opacity: 0.5;">© 2024 - Information générale sur la filière CIEL</p>
+    </footer>
+</body>
+</html>
